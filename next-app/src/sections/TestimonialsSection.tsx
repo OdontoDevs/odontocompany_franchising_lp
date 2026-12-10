@@ -13,7 +13,7 @@ export default function TestimonialsSection() {
       <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#EFF8EC]/80 blur-3xl pointer-events-none" />
 
       <div className="container max-w-6xl mx-auto flex flex-col items-center relative z-10">
-        <div className="flex flex-col items-center text-center space-y-4 mb-16">
+        <div className="testimonials-header flex flex-col items-center text-center space-y-4 mb-16">
           <div className="section-kicker section-kicker--light">Franqueados reais</div>
           <h2 className="text-slate-800 text-4xl md:text-5xl font-black tracking-tight leading-tight">
             Histórias de quem <br />

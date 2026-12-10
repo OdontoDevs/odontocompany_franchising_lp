@@ -75,7 +75,7 @@ export default function VideoSection() {
             {videoItems.map((item) => (
               <CarouselItem
                 key={item.key}
-                className="basis-[88%] md:basis-[72%] lg:basis-[60%]"
+                className="video-slide basis-[88%] md:basis-[72%] lg:basis-[60%]"
                 style={{ paddingLeft: "28px" }}
               >
                 <div className="group relative aspect-video w-full overflow-hidden rounded-[var(--radius-lg)] bg-black shadow-[0_28px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/10 transition-all duration-500 hover:shadow-[0_40px_100px_rgba(0,0,0,0.6)] hover:ring-[var(--lime)]/30">
@@ -105,7 +105,7 @@ export default function VideoSection() {
                       {/* duração */}
                       {item.duration ? (
                         <span
-                          className="absolute z-10 rounded-full border border-white/15 bg-black/35 text-[13px] font-semibold text-white backdrop-blur-md"
+                          className="video-card__duration absolute z-10 rounded-full border border-white/15 bg-black/35 text-[13px] font-semibold text-white backdrop-blur-md"
                           style={{ top: 16, right: 16, padding: "6px 13px", lineHeight: 1 }}
                         >
                           {item.duration}
@@ -113,7 +113,7 @@ export default function VideoSection() {
                       ) : null}
 
                       {/* botão play central (glass + pulse) */}
-                      <span className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+                      <span className="video-card__play absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
                         <span className="absolute inset-0 rounded-full bg-[var(--lime)]/30 animate-ping" />
                         <span className="relative flex h-20 w-20 items-center justify-center rounded-full border-[1.5px] border-[var(--lime)]/70 bg-[var(--lime)]/20 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[var(--lime)] group-hover:bg-[var(--lime)] group-hover:shadow-[0_0_0_10px_rgba(168,209,86,0.15),0_12px_40px_rgba(168,209,86,0.4)]">
                           <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8 fill-white transition-colors duration-300 group-hover:fill-[var(--green-900)]">
@@ -124,7 +124,7 @@ export default function VideoSection() {
 
                       {/* título inferior */}
                       <span
-                        className="absolute z-10 block text-white"
+                        className="video-card__text absolute z-10 block text-white"
                         style={{ left: 0, right: 0, bottom: 0, padding: "26px 30px 30px 30px" }}
                       >
                         <strong className="block font-heading text-xl font-bold tracking-tight text-white md:text-2xl">

@@ -27,7 +27,7 @@ interface InfoItemProps {
 
 function InfoItem({ icon, children }: InfoItemProps) {
   return (
-    <div className="flex items-start gap-4 text-white">
+    <div className="kpi-info-item flex items-start gap-4 text-white">
       <div className="text-[var(--lime)] mt-1 flex-shrink-0">{icon}</div>
       <p className="text-sm leading-relaxed text-white/90">{children}</p>
     </div>

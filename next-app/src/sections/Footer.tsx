@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="footer py-10">
       <div className="container">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-6 border-b border-white/15 w-full">
+        <div className="footer-top flex flex-col md:flex-row items-center justify-between gap-8 pb-6 border-b border-white/15 w-full">
           <div className="footer-logo">
             <img
               src="https://pub-db8ed4fb33634589a6ce5fb07e85cb46.r2.dev/landingpage_odc_franchising/logo_odontocompany.svg"
@@ -17,7 +17,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 text-[11px] text-white/85 w-full">
+        <div className="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 text-[11px] text-white/85 w-full">
           <div className="footer-legal">
             *Valores sujeitos ao mercado local e à atuação do franqueado.
             <br />

@@ -3272,3 +3272,196 @@ section { position: relative; }
 }
 
 
+
+/* =====================================================================
+   CELULAR (até 768px): alinhamento ao centro e correções de largura.
+   Fica no fim do arquivo de propósito, para valer sobre as regras acima.
+   Os !important são para vencer os que já existiam no bloco mobile.
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* Nada pode passar da largura da tela (era o que cortava menu, FAQ e títulos) */
+  html, body { overflow-x: clip; }
+  .cta-section { overflow: hidden; }
+
+  /* iPhone não suporta fundo "fixed": a foto aparecia ampliada */
+  .hero,
+  .cta-form-card:not(.cta-form-card--light)::before,
+  .cta-copy-glass--light::after,
+  .cta-form-card--light::after { background-attachment: scroll !important; }
+  .cta-footer-shell {
+    background:
+      linear-gradient(#123b39, rgba(18, 59, 57, 0) 240px) center bottom / 100% 100vh no-repeat,
+      url('https://pub-db8ed4fb33634589a6ce5fb07e85cb46.r2.dev/landingpage_odc_franchising/fundo_footer.png') center bottom / auto 100vh no-repeat,
+      #123b39;
+  }
+
+  /* Ritmo igual entre as seções */
+  .market-section-new,
+  .compare-section-new,
+  .benefits-section-new,
+  .video-section,
+  .units-section,
+  .media-section-redesign,
+  .roadmap-print-section,
+  .faq-section,
+  .cta-section { padding-top: 56px; padding-bottom: 56px; }
+  .kpi-mobile-section,
+  .testimonials-section { padding-top: 56px !important; padding-bottom: 56px !important; }
+
+  .section-kicker {
+    font-size: clamp(20px, 6.2vw, 30px);
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-wrap: balance;
+  }
+
+  /* Menu aberto */
+  .nav-mobile-link { text-align: center; }
+
+  /* Topo: o título estava verde escuro sobre fundo escuro */
+  .hero-inner { padding: 104px 20px 84px; }
+  .hero-content { text-align: center; }
+  .hero-headline {
+    font-size: clamp(26px, 7.4vw, 40px) !important;
+    line-height: 1.15 !important;
+    color: var(--white) !important;
+    text-wrap: balance;
+    margin-bottom: 14px;
+  }
+  .hero-headline em { color: var(--lime) !important; }
+  .hero-sub {
+    font-size: 15px !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+  .hero-ctas { margin-left: auto; margin-right: auto; }
+
+  /* Formulário (topo e fim da página) */
+  .hero-form-top { text-align: center; }
+  .hero-form-top > .flex { justify-content: center; }
+  .hero-form-title { line-height: 1.3; text-wrap: balance; }
+  .form-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .form-label svg { flex: none; }
+  .form-input { text-align: center; text-align-last: center; }
+  .form-trust { display: block; text-align: center; }
+  .form-trust svg { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+  .form-trust span { font-size: 12px; line-height: 1.5; text-wrap: balance; }
+
+  /* Mercado */
+  .mkt-inner { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .mkt-body { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .mkt-item { flex-direction: column; align-items: center; gap: 8px; }
+  .mkt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mkt-card { align-items: center; justify-content: center; text-align: center; padding: 20px 12px; }
+  .mkt-card-label { font-size: 14px; }
+
+  /* Comparativo: primeira coluna parada, o resto arrasta para o lado */
+  .cmp-inner { gap: 28px; }
+  .cmp-header { gap: 14px; }
+  .cmp-table { min-width: 576px; white-space: normal; }
+  .cmp-table th,
+  .cmp-table td { min-width: 92px; padding: 12px 8px; font-size: 12px; line-height: 1.35; }
+  .cmp-table th.th-highlight { min-width: 112px; font-size: 13px !important; }
+  .cmp-table th.th-empty,
+  .cmp-table tbody tr td.td-label {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 96px;
+    min-width: 96px;
+    max-width: 96px;
+    background: #1d4543 !important; /* opaco: as listras deixavam o texto passar por baixo */
+  }
+  .cmp-table .td-badge { display: inline-block; white-space: nowrap; padding: 4px 10px; }
+  .cmp-cta-btn { white-space: normal; text-align: center; padding: 14px 20px; }
+
+  /* Vantagens */
+  .ben-card { align-items: center; text-align: center; }
+
+  /* Vídeos: o botão de play ficava em cima do título */
+  .video-slide { padding-left: 6px !important; padding-right: 6px !important; }
+  .video-card__duration { top: 10px !important; right: 10px !important; font-size: 11px; }
+  .video-card__play { top: 40%; }
+  .video-card__play > span:last-child { width: 52px; height: 52px; }
+  .video-card__play svg { width: 22px; height: 22px; }
+  .video-card__text { padding: 12px !important; text-align: center; }
+  .video-card__text strong { font-size: 15px; line-height: 1.25; }
+  .video-card__text span { font-size: 12px; line-height: 1.35; margin-top: 2px !important; }
+
+  /* Números */
+  .kpi-mobile-section h2 { font-size: clamp(26px, 7.6vw, 36px); line-height: 1.15; margin-bottom: 14px; }
+  .kpi-info-item { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+
+  /* Depoimentos: só o cartão da vez (os de trás apareciam cortados) */
+  .testimonials-header h2 { font-size: clamp(26px, 7.6vw, 36px); line-height: 1.15; margin: 4px 0 12px; }
+  .testimonials-header { margin-bottom: 24px; }
+  .testimonial-deck__stage { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0 0 20px; }
+  .testimonial-deck__grid { display: none; }
+  .testimonial-deck__card {
+    position: relative;
+    grid-area: 1 / 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .testimonial-deck__card:not(.is-active) { visibility: hidden; }
+  .testimonial-deck__footer { justify-content: center; margin-top: auto; }
+
+  /* Etapas */
+  .roadmap-print-header h2 { font-size: clamp(26px, 7.2vw, 36px); line-height: 1.15; text-wrap: balance; }
+  .roadmap-print-header p { font-size: 15px; }
+  .roadmap-ziglist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .roadmap-zigcard { flex-direction: column; justify-content: flex-start; gap: 14px; padding: 18px 10px; }
+  .roadmap-zigcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .roadmap-zigcard__text { align-items: center; text-align: center; }
+  .roadmap-zigcard__text .roadmap-zig__label { text-align: center; }
+  .roadmap-cta { margin-top: 32px; }
+
+  /* Dúvidas: o botão sem quebra de linha alargava a página inteira */
+  .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .faq-sticky { text-align: center; }
+  .faq-sticky .section-sub { margin-left: auto; margin-right: auto; }
+  .faq-form-mini { margin-top: 20px; padding: 22px 18px; }
+  .faq-form-mini .form-submit { white-space: normal; line-height: 1.4; font-size: 12px; letter-spacing: 0.01em; text-wrap: balance; padding: 13px 12px; }
+  .faq-item.open .faq-answer { max-height: 800px; }
+
+  /* Chamada final e mapa (a legenda ficava em cima do mapa) */
+  .cta-inner { grid-template-columns: minmax(0, 1fr); }
+  .cta-title { text-align: center; text-wrap: balance; }
+  .brazil-map { margin-bottom: 52px; }
+  .brazil-map__caption { position: absolute; top: 100%; left: 0; right: 0; }
+
+  /* Rodapé */
+  .footer-top { flex-direction: column; gap: 18px; padding-bottom: 20px; }
+  .footer-bottom { flex-direction: column; gap: 18px; padding-top: 20px; }
+  .footer-info,
+  .footer-legal { text-align: center; text-wrap: balance; }
+}
+
+/* Aviso de que a tabela arrasta, só onde ela não cabe inteira */
+@media (max-width: 623px) {
+  .cmp-table-container::after {
+    content: "Arraste a tabela para o lado →";
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+}
+
+/* Telas estreitas (Android pequeno, iPhone SE antigo) */
+@media (max-width: 374px) {
+  .mkt-card { padding: 16px 8px; }
+  .mkt-card-label { font-size: 11.5px; }
+  .video-card__text > span { display: none; }
+  .testimonial-deck__pill { white-space: nowrap; letter-spacing: 0.06em; font-size: 10px; }
+}
